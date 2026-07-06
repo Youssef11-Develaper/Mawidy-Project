@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة موعدي الموحدة - حجز المواعيد الحكومية الرقمية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #4338CA 0%, #6366F1 50%, #4f46e5 100%);
+            --c-registry-grad: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            --c-courts-grad: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+            --c-telecom-grad: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            --c-hospitals-grad: linear-gradient(135deg, #be185d 0%, #ec4899 100%);
+            --c-banks-grad: linear-gradient(135deg, #334155 0%, #64748b 100%);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .hero-unified {
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 80%, rgba(79, 70, 229, 0.1) 0%, transparent 40%),
+                        linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 580px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .hero-unified::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.3;
+        }
+
+        .hero-unified-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-badge-unified {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            color: #C7D2FE;
+            padding: 8px 24px;
+            border-radius: 99px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-unified h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-unified p {
+            font-size: 1.25rem;
+            color: #94A3B8;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons-unified {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-unified-primary {
+            background: var(--primary-grad);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-unified-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-unified-outline {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2.5px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-unified-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .sectors-section {
+            padding: 80px 0;
+            background-color: #F8FAFC;
+        }
+
+        .section-header-unified {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header-unified h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 12px;
+        }
+
+        .section-header-unified p {
+            color: #64748B;
+            font-size: 1.1rem;
+        }
+
+        .sectors-grid-unified {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sector-card-unified {
+            background: white;
+            border-radius: 20px;
+            padding: 36px 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.02);
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: #1E293B;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sector-card-unified::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+
+        .sector-card-unified:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            border-color: #CBD5E1;
+        }
+
+        .sector-card-unified.sc-registry:hover::before { background: var(--c-registry-grad); }
+        .sector-card-unified.sc-courts:hover::before { background: var(--c-courts-grad); }
+        .sector-card-unified.sc-telecom:hover::before { background: var(--c-telecom-grad); }
+        .sector-card-unified.sc-hospitals:hover::before { background: var(--c-hospitals-grad); }
+        .sector-card-unified.sc-banks:hover::before { background: var(--c-banks-grad); }
+
+        .sector-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+
+        .sector-card-unified.sc-registry .sector-icon-wrap { background: #eff6ff; color: #1d4ed8; }
+        .sector-card-unified.sc-courts .sector-icon-wrap { background: #fffbeb; color: #b45309; }
+        .sector-card-unified.sc-telecom .sector-icon-wrap { background: #f0fdfa; color: #0f766e; }
+        .sector-card-unified.sc-hospitals .sector-icon-wrap { background: #fdf2f8; color: #be185d; }
+        .sector-card-unified.sc-banks .sector-icon-wrap { background: #f8fafc; color: #475569; }
+
+        .sector-card-unified h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #0F172A;
+        }
+
+        .sector-card-unified p {
+            font-size: 0.95rem;
+            color: #64748B;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .sector-footer-link {
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+            transition: gap 0.2s;
+        }
+
+        .sector-card-unified.sc-registry .sector-footer-link { color: #1d4ed8; }
+        .sector-card-unified.sc-courts .sector-footer-link { color: #b45309; }
+        .sector-card-unified.sc-telecom .sector-footer-link { color: #0f766e; }
+        .sector-card-unified.sc-hospitals .sector-footer-link { color: #be185d; }
+        .sector-card-unified.sc-banks .sector-footer-link { color: #475569; }
+
+        .sector-card-unified:hover .sector-footer-link {
+            gap: 12px;
+        }
+
+        .badge-coming-soon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.75rem;
+            background: #F1F5F9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-weight: 700;
+        }
+
+        .how-unified-section {
+            background-color: white;
+            padding: 80px 0;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .steps-container-unified {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .step-item-unified {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number-wrap {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #EEF2FF;
+            color: #4F46E5;
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 0 0 8px #F5F7FF;
+        }
+
+        .step-item-unified h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 12px;
+        }
+
+        .step-item-unified p {
+            color: #64748B;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .stats-unified-section {
+            background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stats-grid-unified {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .stat-card-unified {
+            text-align: center;
+        }
+
+        .stat-card-unified .number {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            font-family: 'Sora', sans-serif;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card-unified .label {
+            font-size: 1rem;
+            color: #E0E7FF;
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        .feedback-section {
+            padding: 80px 0;
+            background: #F8FAFC;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .feedback-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .feedback-comment {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .feedback-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 16px;
+        }
+
+        .feedback-user-info h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .feedback-user-info span {
+            font-size: 0.8rem;
+            color: #64748B;
+        }
+
+        .stars-gold {
+            color: #F59E0B;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        /* Unified footer */
+        .footer-unified {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #1E293B;
+        }
+
+        .footer-unified span {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Auth Modal Container Fixes */
+        .auth-modal {
+             position: fixed;
+             top: 50%;
+             left: 50%;
+             transform: translate(-50%, -50%);
+             width: 500px;
+             max-width: 95vw;
+             height: 650px;
+             background: #fff;
+             border-radius: 16px;
+             overflow: hidden;
+             display: flex;
+             flex-direction: column;
+             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .auth-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            background: white;
+            color: var(--text-muted);
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: #4F46E5;
+            color: white;
+        }
+
+        /* Custom Popup styling */
+        .custom-popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-popup-overlay.show {
+            display: flex;
+        }
+
+        .custom-popup {
+            background: white;
+            border-radius: 20px;
+            width: 420px;
+            max-width: 90vw;
+            padding: 36px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #E2E8F0;
+            animation: popupScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popupScale {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .custom-popup-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #FEE2E2;
+            color: #EF4444;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .custom-popup h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 12px;
+        }
+
+        .custom-popup p {
+            color: #64748B;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .custom-popup .btn {
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        /* Smooth scrolling and offsets for navbar */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .sector-card-unified {
+            scroll-margin-top: 100px; /* Offset for sticky header */
+        }
+
+        /* Dropdown Menu Styles */
+        .nav-item-dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-toggle::after {
+            content: '\f282'; /* chevron-down in bootstrap icons */
+            font-family: 'bootstrap-icons';
+            font-size: 0.8rem;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item-dropdown:hover .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 230px;
+            padding: 8px 0;
+            margin-top: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1001;
+            list-style: none;
+        }
+
+        .nav-item-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-align: right;
+            border-radius: 6px;
+            margin: 2px 8px;
+        }
+
+        .dropdown-item:hover {
+            color: white;
+            background: rgba(99, 102, 241, 0.25);
+            padding-right: 22px; /* Smooth micro-slide in RTL */
+        }
+
+        .dropdown-item i {
+            font-size: 1.1rem;
+            color: #6366F1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" style="background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08);">
+    <a href="index.html" class="navbar-brand" style="color: white; font-weight: 900; font-size: 1.4rem;">
+        <i class="bi bi-calendar2-check-fill" style="color: #6366F1;"></i>
+        مـوعـدي
+    </a>
+    <ul class="navbar-nav" id="navLinks">
+        <li><a href="index.html" class="nav-link active" style="color: white;">الرئيسية</a></li>
+        <li class="nav-item-dropdown">
+            <a class="nav-link dropdown-toggle" style="color: white;">القطاعات المتاحة</a>
+            <ul class="dropdown-menu">
+                <li><a href="civil-registry.html" class="dropdown-item"><i class="bi bi-building"></i> السجل المدني</a></li>
+                <li><a href="mawidy-courts.html" class="dropdown-item"><i class="bi bi-bank"></i> المحاكم والنيابات</a></li>
+                <li><a href="/Branch" class="dropdown-item"><i class="bi bi-phone"></i> شركات الاتصالات</a></li>
+                <li><a href="/healthcare/" class="dropdown-item"><i class="bi bi-heart-pulse"></i> المستشفيات والعيادات</a></li>
+                <li><a href="/banks/" class="dropdown-item"><i class="bi bi-cash-coin"></i> البنوك والخدمات المالية</a></li>
+            </ul>
+        </li>
+        <li><a href="my-appointments.html" class="nav-link" id="myAppointmentsLink" style="display:none">مواعيدي</a></li>
+        <li><a href="complaints.html" class="nav-link" id="complaintsLink" style="display:none">الشكاوى</a></li>
+        <li><a href="profile.html" class="nav-link" id="profileLink" style="display:none">حسابي</a></li>
+        <li id="adminLink" style="display:none"><a href="admin-v2/index.html" class="nav-link" style="color: #6366F1; font-weight: 700;">لوحة التحكم</a></li>
+        <li id="loginBtn"><button class="btn btn-outline" onclick="showAuthModal()" style="color:white;border-color:rgba(255,255,255,0.25)">تسجيل الدخول</button></li>
+        <li id="logoutBtn" style="display:none"><button class="btn btn-outline" onclick="logout()" style="color:white;border-color:rgba(255,255,255,0.25)">خروج</button></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-unified">
+    <div class="hero-unified-content">
+        <div class="hero-badge-unified">
+            <i class="bi bi-shield-lock-fill"></i>
+            منصة حجز موحدة معتمدة لكافة المعاملات الحكومية
+        </div>
+        <h1>احجز موعدك الحكومي<br>في ثوانٍ معدودة وبكل موثوقية</h1>
+        <p>منصة "موعدي" توحد خدمات السجل المدني، المحاكم، شركات الاتصالات، والمزيد في واجهة عصرية واحدة لإنهاء مصالحك دون عناء الانتظار.</p>
+        <div class="hero-buttons-unified">
+            <a href="#sectors" class="btn-unified-primary">
+                <i class="bi bi-grid-fill"></i>
+                ابدأ حجز الموعد
+            </a>
+            <a href="#how-it-works" class="btn-unified-outline">
+                <i class="bi bi-info-circle-fill"></i>
+                كيف تعمل المنصة؟
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Sectors Grid Section -->
+<section class="sectors-section" id="sectors">
+    <div class="section-header-unified">
+        <h2>القطاعات والخدمات المتاحة</h2>
+        <p>اختر القطاع الذي تود إجراء المعاملة به لحجز موعد فوري</p>
+    </div>
+    
+    <div class="sectors-grid-unified">
+        <!-- Civil Registry -->
+        <a href="civil-registry.html" id="registry-sector" class="sector-card-unified sc-registry">
+            <div class="sector-icon-wrap">
+                <i class="bi bi-building"></i>
+            </div>
+            <h3>السجل المدني</h3>
+            <p>حجز مواعيد إصدار وتجديد بطاقات الرقم القومي، شهادات الميلاد، وثائق الوفاة، الزواج، والطلاق، والقيد العائلي.</p>
+            <div class="sector-footer-link">
+                استعرض الخدمات وحجز موعد <i class="bi bi-arrow-left-short"></i>
+            </div>
+        </a>
+
+        <!-- Courts -->
+        <a href="mawidy-courts.html" id="courts-sector" class="sector-card-unified sc-courts">
+            <div class="sector-icon-wrap">
+                <i class="bi bi-bank"></i>
+            </div>
+            <h3>المحاكم والنيابات</h3>
+            <p>حجز جلسات الاستماع القضائية، طلبات الشهر العقاري، التوثيق، إصدار التوكيلات، ومتابعة قضايا المحاكم الابتدائية والاستئناف.</p>
+            <div class="sector-footer-link">
+                استعرض الخدمات وحجز موعد <i class="bi bi-arrow-left-short"></i>
+            </div>
+        </a>
+
+        <!-- Telecom -->
+        <a href="/Branch" id="telecom-sector" class="sector-card-unified sc-telecom">
+            <div class="sector-icon-wrap">
+                <i class="bi bi-phone"></i>
+            </div>
+            <h3>قطاع الاتصالات</h3>
+            <p>حجز مواعيد الفروع لشركات الاتصالات الأربعة لتسجيل الخطوط، استخراج الشرائح، تسوية الحسابات، والدعم الفني الفوري.</p>
+            <div class="sector-footer-link">
+                حجز موعد فرع الاتصالات <i class="bi bi-arrow-left-short"></i>
+            </div>
+        </a>
+
+        <!-- Hospitals -->
+        <a href="/healthcare/" id="hospitals-sector" class="sector-card-unified sc-hospitals">
+            <div class="sector-icon-wrap">
+                <i class="bi bi-heart-pulse"></i>
+            </div>
+            <h3>المستشفيات والعيادات</h3>
+            <p>حجز العيادات الخارجية، الفحوصات الطبية، واستلام التقارير الصحية المعتمدة في المستشفيات والمراكز العلاجية الكبرى.</p>
+            <div class="sector-footer-link">
+                استعرض الخدمات وحجز موعد <i class="bi bi-arrow-left-short"></i>
+            </div>
+        </a>
+
+        <!-- Banks -->
+        <a href="/banks/" id="banks-sector" class="sector-card-unified sc-banks">
+            <div class="sector-icon-wrap">
+                <i class="bi bi-cash-coin"></i>
+            </div>
+            <h3>البنوك والخدمات المالية</h3>
+            <p>حجز المعاملات البنكية الكبرى، استشارات التمويل العقاري والائتمان، وفتح الحسابات في البنوك الشريكة.</p>
+            <div class="sector-footer-link">
+                استعرض الخدمات وحجز موعد <i class="bi bi-arrow-left-short"></i>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-unified-section">
+    <div class="stats-grid-unified">
+        <div class="stat-card-unified">
+            <div class="number" id="unifiedTotalAppointments">14,250</div>
+            <div class="label">معاملة حكومية ناجحة</div>
+        </div>
+        <div class="stat-card-unified">
+            <div class="number" id="unifiedTotalBranches">48</div>
+            <div class="label">مقر وفرع حكومي معتمد</div>
+        </div>
+        <div class="stat-card-unified">
+            <div class="number" id="unifiedTotalServices">24</div>
+            <div class="label">خدمة متاحة للحجز الرقمي</div>
+        </div>
+        <div class="stat-card-unified">
+            <div class="number">4.8</div>
+            <div class="label">تقييم رضا المواطنين</div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-unified-section" id="how-it-works">
+    <div class="section-header-unified">
+        <h2>كيف تستخدم منصة موعدي؟</h2>
+        <p>ثلاث خطوات تفصلك عن حجز مكانك والانتهاء من معاملتك</p>
+    </div>
+    
+    <div class="steps-container-unified">
+        <div class="step-item-unified">
+            <div class="step-number-wrap">١</div>
+            <h3>اختر القطاع والخدمة</h3>
+            <p>سجل دخولك، ثم اختر القطاع المناسب (مثل السجل المدني) والخدمة المحددة التي ترغب بإنجازها.</p>
+        </div>
+        <div class="step-item-unified">
+            <div class="step-number-wrap">٢</div>
+            <h3>حدد الفرع والتوقيت</h3>
+            <p>تصفح الخريطة والفروع المتاحة، واختر اليوم والساعة المناسبة لجدولك الشخصي.</p>
+        </div>
+        <div class="step-item-unified">
+            <div class="step-number-wrap">٣</div>
+            <h3>احصل على رمز الحجز (QR)</h3>
+            <p>احفظ رمز الحجز الفوري على هاتفك، وتوجه مباشرة للموظف المختص في الميعاد المحدد دون انتظار.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Ratings/Testimonials Section -->
+<section class="feedback-section">
+    <div class="section-header-unified">
+        <h2>تجارب وآراء المواطنين</h2>
+        <p>ماذا يقول مستخدمو المنصة عن تجربتهم مع موعدي</p>
+    </div>
+    
+    <div class="feedback-grid">
+        <div class="feedback-card">
+            <div class="stars-gold">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="feedback-comment">"منصة عظيمة جداً، حجزت ميعاد بطاقة الرقم القومي وحضرت للمكتب وخرجت بالبطاقة في أقل من 10 دقائق فقط!"</p>
+            <div class="feedback-user">
+                <div class="feedback-user-info">
+                    <h4>أحمد محمود الشريف</h4>
+                    <span>مواطن - القاهرة</span>
+                </div>
+            </div>
+        </div>
+        <div class="feedback-card">
+            <div class="stars-gold">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="feedback-comment">"سهلت علي جداً حجز جلسات الشهر العقاري والمحكمة، لا داعي للوقوف في طوابير طويلة منذ الصباح الباكر."</p>
+            <div class="feedback-user">
+                <div class="feedback-user-info">
+                    <h4>أ. نهى سليم عبد العزيز</h4>
+                    <span>محامية بالاستئناف - الإسكندرية</span>
+                </div>
+            </div>
+        </div>
+        <div class="feedback-card">
+            <div class="stars-gold">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+            </div>
+            <p class="feedback-comment">"تطبيق مريح ونظام الـ QR كود ممتاز وفعال للغاية عند الوصول للفرع. أنصح الجميع باستخدامه."</p>
+            <div class="feedback-user">
+                <div class="feedback-user-info">
+                    <h4>خالد جمال الدين</h4>
+                    <span>مهندس برمجيات - الجيزة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-unified">
+    <p>جميع الحقوق محفوظة &copy; 2026 <span>منصة موعدي الموحدة</span> - رواد مصر الرقمية</p>
+</footer>
+
+<!-- Custom Styled Info Popup -->
+<div class="custom-popup-overlay" id="customPopup">
+    <div class="custom-popup">
+        <div class="custom-popup-icon">
+            <i class="bi bi-info-circle-fill"></i>
+        </div>
+        <h3 id="popupTitle">تنويه هام</h3>
+        <p id="popupBody">هذه الخدمة غير متوفرة حالياً.</p>
+        <button class="btn btn-primary" onclick="closeCustomPopup()">حسناً، فهمت</button>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-overlay auth-modal" id="authModal">
+    <div class="modal auth-body" style="max-width:460px">
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('login')">تسجيل الدخول</button>
+            <button class="auth-tab" onclick="switchTab('register')">إنشاء حساب</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+            <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="loginPassword" placeholder="كلمة المرور">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="handleLogin(this)">
+                <i class="bi bi-box-arrow-in-right"></i>
+                تسجيل الدخول
+            </button>
+            <div class="text-center mt-2">
+                <a href="#" onclick="showForgotPassword()" style="color:var(--primary);font-size:0.85rem">نسيت كلمة المرور؟</a>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" style="display:none">
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأول</label>
+                        <input type="text" class="form-control" id="regFirstName" placeholder="الاسم الأول">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="form-label">اسم العائلة</label>
+                        <input type="text" class="form-control" id="regLastName" placeholder="اسم العائلة">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="regEmail" placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">رقم الهاتف</label>
+                <input type="tel" class="form-control" id="regPhone" placeholder="01xxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label class="form-label">الرقم القومي</label>
+                <input type="text" class="form-control" id="regNationalId" placeholder="14 رقم" maxlength="14">
+            </div>
+            <div class="form-group">
+                <label class="form-label">تاريخ الميلاد</label>
+                <input type="date" class="form-control" id="regDateOfBirth">
+            </div>
+            <div class="form-group">
+                <label class="form-label">المحافظة</label>
+                <select class="form-control" id="regGovernorate">
+                    <option value="">اختر المحافظة</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">المنطقة</label>
+                <input type="text" class="form-control" id="regArea" placeholder="مثال: مصر الجديدة">
+            </div>
+            <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="regPassword" placeholder="8 أحرف على الأقل">
+            </div>
+            <div class="form-group">
+                <label class="form-label">تأكيد كلمة المرور</label>
+                <input type="password" class="form-control" id="regConfirmPassword" placeholder="أعد كتابة كلمة المرور">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="handleRegister(this)">
+                <i class="bi bi-person-plus"></i>
+                إنشاء الحساب
+            </button>
+        </div>
+
+        <div class="text-center mt-2">
+            <button onclick="closeAuthModal()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:Cairo,sans-serif">
+                إغلاق
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+    // Init
+    async function init() {
+        updateNavbar();
+        loadStats();
+    }
+
+    function updateNavbar() {
+        const isLoggedIn = Auth.isLoggedIn();
+        const isAdmin = Auth.isAdmin();
+        const isBranchAdmin = Auth.isBranchAdmin();
+
+        document.getElementById('loginBtn').style.display = isLoggedIn ? 'none' : 'block';
+        document.getElementById('logoutBtn').style.display = isLoggedIn ? 'block' : 'none';
+        document.getElementById('myAppointmentsLink').style.display = isLoggedIn ? 'block' : 'none';
+        document.getElementById('complaintsLink').style.display = isLoggedIn ? 'block' : 'none';
+        document.getElementById('profileLink').style.display = isLoggedIn ? 'block' : 'none';
+        document.getElementById('adminLink').style.display = (isAdmin || isBranchAdmin) ? 'block' : 'none';
+    }
+
+    async function loadStats() {
+        try {
+            const [branchesRes, servicesRes] = await Promise.all([
+                API.branches.getAll(),
+                API.branches.getServices()
+            ]);
+            document.getElementById('unifiedTotalBranches').textContent = (branchesRes.data?.length || 0) + 12; // Plus other sectors estimated branches
+            document.getElementById('unifiedTotalServices').textContent = (servicesRes.data?.length || 0) + 10;
+        } catch (err) {}
+    }
+
+    // Auth Modal
+    function showAuthModal() {
+        document.getElementById('authModal').classList.add('show');
+        loadGovernorates();
+    }
+
+    function closeAuthModal() {
+        document.getElementById('authModal').classList.remove('show');
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.auth-tab').forEach((t, i) => {
+            t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+        });
+        document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+        document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+    }
+
+    async function loadGovernorates() {
+        try {
+            const res = await API.branches.getGovernorates();
+            const select = document.getElementById('regGovernorate');
+            select.innerHTML = '<option value="">اختر المحافظة</option>' +
+                res.data.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+        } catch (err) {}
+    }
+
+    async function handleLogin(btn) {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+
+        if (!email || !password) {
+            UI.showToast('ادخل البيانات المطلوبة', 'error');
+            return;
+        }
+
+        UI.showLoading(btn);
+        try {
+            const res = await API.auth.login({ email, password });
+            Auth.setSession(res.data.token, res.data);
+            UI.showToast('تم تسجيل الدخول بنجاح');
+            closeAuthModal();
+            updateNavbar();
+
+            if (res.data.role === 'Admin' || res.data.role === 'BranchAdmin') {
+                window.location.href = 'admin-v2/index.html';
+            }
+        } catch (err) {
+            UI.showToast(err.message, 'error');
+        } finally {
+            UI.hideLoading(btn);
+        }
+    }
+
+    async function handleRegister(btn) {
+        const password = document.getElementById('regPassword').value;
+        const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+        if (password !== confirmPassword) {
+            UI.showToast('كلمة المرور غير متطابقة', 'error');
+            return;
+        }
+
+        UI.showLoading(btn);
+        try {
+            await API.auth.register({
+                firstName: document.getElementById('regFirstName').value,
+                lastName: document.getElementById('regLastName').value,
+                email: document.getElementById('regEmail').value,
+                phoneNumber: document.getElementById('regPhone').value,
+                nationalId: document.getElementById('regNationalId').value,
+                dateOfBirth: document.getElementById('regDateOfBirth').value,
+                governorateId: parseInt(document.getElementById('regGovernorate').value),
+                area: document.getElementById('regArea').value,
+                password,
+                confirmPassword
+            });
+
+            UI.showToast('تم إنشاء الحساب، تحقق من إيميلك');
+            switchTab('login');
+        } catch (err) {
+            UI.showToast(err.message, 'error');
+        } finally {
+            UI.hideLoading(btn);
+        }
+    }
+
+    async function showForgotPassword() {
+        const email = prompt('ادخل بريدك الإلكتروني:');
+        if (!email) return;
+
+        try {
+            await API.auth.forgotPassword(email);
+            UI.showToast('تم إرسال رابط إعادة التعيين على إيميلك');
+        } catch (err) {
+            UI.showToast(err.message, 'error');
+        }
+    }
+
+    function logout() {
+        Auth.clearSession();
+        updateNavbar();
+        UI.showToast('تم تسجيل الخروج');
+    }
+
+    // Custom Popups
+    function showCustomPopup(e, title, body) {
+        if (e) e.preventDefault();
+        document.getElementById('popupTitle').innerText = title;
+        document.getElementById('popupBody').innerText = body;
+        document.getElementById('customPopup').classList.add('show');
+    }
+
+    function closeCustomPopup() {
+        document.getElementById('customPopup').classList.remove('show');
+    }
+
+    function routeToTelecom(e) {
+        if (e) e.preventDefault();
+        window.location.href = 'http://localhost:5154';
+    }
+
+    // Close modals on overlay click
+    document.getElementById('authModal').addEventListener('click', function(e) {
+        if (e.target === this) closeAuthModal();
+    });
+
+    document.getElementById('customPopup').addEventListener('click', function(e) {
+        if (e.target === this) closeCustomPopup();
+    });
+
+    init();
+</script>
+</body>
+</html>
