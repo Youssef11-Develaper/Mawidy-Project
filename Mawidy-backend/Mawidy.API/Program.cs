@@ -240,6 +240,11 @@ app.MapHub<ReservationHub>("/reservationHub");
 
 app.MapControllers();
 app.MapControllerRoute(
+    name: "telecom_redirect",
+    pattern: "Branch/{action=Index}/{id?}",
+    defaults: new { area = "healthcare", controller = "Branch" });
+
+app.MapControllerRoute(
     name: "healthcare_default",
     pattern: "healthcare/{controller=Maw3dyCare}/{action=Landing}/{id?}",
     defaults: new { area = "healthcare" });

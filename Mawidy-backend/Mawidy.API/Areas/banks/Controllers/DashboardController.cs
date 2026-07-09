@@ -83,24 +83,8 @@ namespace Mawidy.API.Areas.banks.Controllers
         [HttpGet]
         public IActionResult Profile()
         {
-            var authResult = CheckAuthorization();
-            if (authResult != null) return authResult;
-
-            var user = CurrentUser;
-            if (user == null)
-            {
-                return RedirectToAction("Login", "Home");
-            }
-
-            var cities = _context.BankBranches
-                .Select(b => new { b.CityEn, b.CityAr })
-                .AsEnumerable()
-                .GroupBy(c => c.CityEn)
-                .Select(g => g.First())
-                .ToList();
-            ViewBag.Cities = cities;
-
-            return View(user);
+            // Redirect to the unified Mawidy portal profile page
+            return Redirect("/profile.html");
         }
 
         [HttpPost]

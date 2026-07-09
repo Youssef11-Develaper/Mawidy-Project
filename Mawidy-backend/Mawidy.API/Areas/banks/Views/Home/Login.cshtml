@@ -22,21 +22,11 @@
             <!-- Description -->
             <p class="mt-4 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
                 @(isRtl 
-                    ? "هذا التطبيق جزء من نظام المستشفيات المركزي. يرجى تسجيل الدخول من خلال البوابة الرئيسية للوصول لحسابك." 
-                    : "This application is integrated with the central hospital system. Please log in through the main portal to access your bookings.")
+                    ? "سيتم تحويلك لصفحة تسجيل الدخول الرئيسية تلقائياً..." 
+                    : "Redirecting you to the main login portal...")
             </p>
 
             <div class="mt-8 border-t border-border/60 pt-6">
-                <!-- Informational Note -->
-                <p class="text-xs text-muted-foreground flex items-center justify-center gap-1.5 mb-6 bg-muted/50 py-2.5 px-4 rounded-xl">
-                    <i data-lucide="info" class="h-3.5 w-3.5 text-accent shrink-0"></i>
-                    <span>
-                        @(isRtl 
-                            ? "سيقوم النظام بتحويلك تلقائياً لصفحة الحجز بعد مصادقة الهوية." 
-                            : "You will be automatically redirected back here after authentication.")
-                    </span>
-                </p>
-
                 <!-- Dev Tools Section -->
                 <div class="bg-accent/5 border border-accent/20 rounded-2xl p-5 text-start">
                     <div class="flex items-center gap-2 mb-2 text-accent font-semibold text-xs uppercase tracking-wider">
@@ -68,3 +58,11 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Auto-redirect to main portal login after 2 seconds
+    setTimeout(function() {
+        var currentPath = window.location.pathname + window.location.search;
+        window.location.href = '/index.html?login=true&redirect=' + encodeURIComponent(currentPath);
+    }, 2000);
+</script>

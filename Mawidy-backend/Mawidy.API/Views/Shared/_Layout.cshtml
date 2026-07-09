@@ -5,25 +5,178 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] — مـوعـدي</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        .mw-navbar {
+            background: rgba(15, 23, 42, 0.9) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 0 2rem !important;
+            height: 64px !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 99999 !important;
+            direction: rtl !important;
+            font-family: 'Cairo', sans-serif !important;
+            box-sizing: border-box !important;
+        }
+        .mw-navbar-brand {
+            color: white !important;
+            font-weight: 900 !important;
+            font-size: 1.4rem !important;
+            text-decoration: none !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+        }
+        .mw-navbar-brand:hover {
+            color: white !important;
+            text-decoration: none !important;
+        }
+        .mw-navbar-nav {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .mw-nav-item {
+            margin: 0 !important;
+            padding: 0 !important;
+            list-style: none !important;
+        }
+        .mw-nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            text-decoration: none !important;
+            padding: 6px 14px !important;
+            border-radius: 8px !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            transition: all 0.2s !important;
+            cursor: pointer !important;
+            background: transparent !important;
+            border: none !important;
+            display: inline-block !important;
+        }
+        .mw-nav-link:hover {
+            color: white !important;
+            background: rgba(255,255,255,0.1) !important;
+            text-decoration: none !important;
+        }
+        .mw-nav-item-dropdown {
+            position: relative !important;
+        }
+        .mw-dropdown-toggle {
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+        }
+        .mw-dropdown-toggle::after {
+            content: '\f282' !important; /* chevron-down in bootstrap icons */
+            font-family: 'bootstrap-icons' !important;
+            font-size: 0.8rem !important;
+            margin-right: 6px !important;
+            border: none !important;
+            vertical-align: middle !important;
+        }
+        .mw-dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+            min-width: 230px !important;
+            padding: 8px 0 !important;
+            margin-top: 8px !important;
+            list-style: none !important;
+            display: none !important;
+            z-index: 100000 !important;
+            text-align: right !important;
+        }
+        .mw-nav-item-dropdown:hover .mw-dropdown-menu {
+            display: block !important;
+        }
+        .mw-dropdown-item {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 10px 18px !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            text-decoration: none !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            transition: all 0.2s ease !important;
+            border-radius: 6px !important;
+            margin: 2px 8px !important;
+            background: transparent !important;
+            text-align: right !important;
+        }
+        .mw-dropdown-item:hover {
+            color: white !important;
+            background: rgba(99, 102, 241, 0.25) !important;
+            padding-right: 22px !important;
+            text-decoration: none !important;
+        }
+        .mw-dropdown-item i {
+            font-size: 1.1rem !important;
+            color: #6366F1 !important;
+        }
+        .mw-btn-outline {
+            color: white !important;
+            border: 1px solid rgba(255,255,255,0.25) !important;
+            background: transparent !important;
+            padding: 6px 14px !important;
+            border-radius: 8px !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.2s !important;
+        }
+        .mw-btn-outline:hover {
+            background: rgba(255,255,255,0.1) !important;
+            border-color: white !important;
+        }
+    </style>
     @RenderSection("Styles", required: false)
 </head>
 <body>
 
-    <!-- ═══ Mawidy Portal Top Bar ═══ -->
-    <div style="background:linear-gradient(135deg,#1e293b 0%,#334155 100%);padding:8px 24px;display:flex;align-items:center;justify-content:space-between;font-family:'Segoe UI',Tahoma,sans-serif;direction:rtl;">
-        <a href="/" style="color:#f1f5f9;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;">
-            <span style="background:linear-gradient(135deg,#6366f1,#3b82f6);width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">📋</span>
-            مـوعـدي
+    <!-- Unified Navbar -->
+    <nav class="mw-navbar">
+        <a href="/index.html" class="mw-navbar-brand">
+            <i class="bi bi-calendar2-check-fill" style="color: #6366F1;"></i>
+            مَوعِدي
         </a>
-        <div style="display:flex;gap:16px;align-items:center;">
-            <a href="/" style="color:#94a3b8;text-decoration:none;font-size:13px;">الرئيسية</a>
-            <a href="/banks/" style="color:#94a3b8;text-decoration:none;font-size:13px;">البنوك</a>
-            <a href="/healthcare/Maw3dyCare/Hospitals" style="color:#94a3b8;text-decoration:none;font-size:13px;">المستشفيات</a>
-            <a href="/registryv2/" style="color:#94a3b8;text-decoration:none;font-size:13px;">السجل المدني V2</a>
-            <a href="/Branch" style="color:#60a5fa;text-decoration:none;font-size:13px;font-weight:600;">الاتصالات</a>
-        </div>
-    </div>
+        <ul class="mw-navbar-nav" id="mwNavLinks">
+            <li class="mw-nav-item"><a href="/index.html" class="mw-nav-link" style="color: white;">الرئيسية</a></li>
+            <li class="mw-nav-item mw-nav-item-dropdown">
+                <a class="mw-nav-link mw-dropdown-toggle" style="color: white;">الخدمات الحكومية</a>
+                <ul class="mw-dropdown-menu">
+                    <li><a href="/civil-registry.html" class="mw-dropdown-item"><i class="bi bi-building"></i> السجل المدني</a></li>
+                    <li><a href="/mawidy-courts.html" class="mw-dropdown-item"><i class="bi bi-bank"></i> المحاكم والقضايا</a></li>
+                    <li><a href="/healthcare/Branch" class="mw-dropdown-item"><i class="bi bi-phone"></i> شركات الاتصالات</a></li>
+                    <li><a href="/healthcare/" class="mw-dropdown-item"><i class="bi bi-heart-pulse"></i> المستشفيات والعيادات</a></li>
+                    <li><a href="/banks/" class="mw-dropdown-item"><i class="bi bi-cash-coin"></i> البنوك والخدمات المالية</a></li>
+                </ul>
+            </li>
+            <li class="mw-nav-item"><a href="/my-appointments.html" class="mw-nav-link" id="mwMyAppointmentsLink" style="display:none">مواعيدي</a></li>
+            <li class="mw-nav-item"><a href="/complaints.html" class="mw-nav-link" id="mwComplaintsLink" style="display:none">الشكاوي</a></li>
+            <li class="mw-nav-item"><a href="/profile.html" class="mw-nav-link" id="mwProfileLink" style="display:none">بروفايل</a></li>
+            <li class="mw-nav-item" id="mwAdminLink" style="display:none"><a href="/admin-v2/index.html" class="mw-nav-link" style="color: #6366F1; font-weight: 700;">لوحة الأدمن</a></li>
+            <li class="mw-nav-item" id="mwLoginBtn"><button class="mw-btn-outline" onclick="goToMawidyLogin()">تسجيل الدخول</button></li>
+            <li class="mw-nav-item" id="mwLogoutBtn" style="display:none"><button class="mw-btn-outline" onclick="doMawidyLogout()">خروج</button></li>
+        </ul>
+    </nav>
 
     @RenderBody()
 
@@ -36,265 +189,86 @@
         <button onclick="closeToast()" style="margin-right:auto;border:none;background:none;cursor:pointer;color:var(--muted)">✕</button>
     </div>
 
-    <!-- ══ AUTH MODAL ══════════════════════════════════════════════════════ -->
-    <div class="auth-overlay" id="authOverlay">
-        <div class="auth-modal-box">
-            <div class="auth-modal-head">
-                <div class="auth-modal-head-title"> منصة موعدي — تسجيل الدخول</div>
-                <button class="auth-modal-close" onclick="closeAuthModal()">✕</button>
-            </div>
-            <div class="auth-modal-body">
-                <div class="auth-tabs-row">
-                    <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">تسجيل الدخول</button>
-                    <button class="auth-tab-btn" id="tabRegBtn" onclick="switchAuthTab('register')">إنشاء حساب</button>
-                </div>
-
-                <!-- Login Form -->
-                <div id="authLoginForm">
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">البريد الإلكتروني</label>
-                        <input type="email" class="auth-form-input" id="alEmail" placeholder="example@email.com" />
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">كلمة المرور</label>
-                        <input type="password" class="auth-form-input" id="alPassword" placeholder="كلمة المرور" />
-                    </div>
-                    <button class="auth-submit-btn" id="loginSubmitBtn" onclick="doLogin(this)">
-                         تسجيل الدخول
-                    </button>
-                    <a class="auth-forgot-link" onclick="doForgotPassword()">نسيت كلمة المرور؟</a>
-                </div>
-
-                <!-- Register Form -->
-                <div id="authRegForm" style="display:none">
-                    <div class="auth-form-row-2">
-                        <div class="auth-form-group">
-                            <label class="auth-form-label">الاسم الأول</label>
-                            <input type="text" class="auth-form-input" id="arFirst" placeholder="الاسم الأول" />
-                        </div>
-                        <div class="auth-form-group">
-                            <label class="auth-form-label">اسم العائلة</label>
-                            <input type="text" class="auth-form-input" id="arLast" placeholder="اسم العائلة" />
-                        </div>
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">البريد الإلكتروني</label>
-                        <input type="email" class="auth-form-input" id="arEmail" placeholder="example@email.com" />
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">رقم الهاتف</label>
-                        <input type="tel" class="auth-form-input" id="arPhone" placeholder="01xxxxxxxxx" />
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">الرقم القومي</label>
-                        <input type="text" class="auth-form-input" id="arNid" placeholder="14 رقم" maxlength="14" />
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">تاريخ الميلاد</label>
-                        <input type="date" class="auth-form-input" id="arDob" />
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">المحافظة</label>
-                        <select class="auth-form-input" id="arGov">
-                            <option value="">اختر المحافظة</option>
-                        </select>
-                    </div>
-                    <div class="auth-form-group">
-                        <label class="auth-form-label">المنطقة</label>
-                        <input type="text" class="auth-form-input" id="arArea" placeholder="مثال: مصر الجديدة" />
-                    </div>
-                    <div class="auth-form-row-2">
-                        <div class="auth-form-group">
-                            <label class="auth-form-label">كلمة المرور</label>
-                            <input type="password" class="auth-form-input" id="arPass" placeholder="8 أحرف على الأقل" />
-                        </div>
-                        <div class="auth-form-group">
-                            <label class="auth-form-label">تأكيد كلمة المرور</label>
-                            <input type="password" class="auth-form-input" id="arPassC" placeholder="أعد كتابة" />
-                        </div>
-                    </div>
-                    <button class="auth-submit-btn" id="regSubmitBtn" onclick="doRegister(this)">
-                         إنشاء الحساب
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ══ END AUTH MODAL ══════════════════════════════════════════════════ -->
-
     <script src="~/js/site.js" asp-append-version="true"></script>
     @RenderSection("Scripts", required: false)
 
     <script>
-    /* ── Shared Auth Helpers ─────────────────────────────────────────────── */
-    const _API = 'http://localhost:5154/api';
-
-    const _Auth = {
-        getToken: () => localStorage.getItem('token'),
-        getUser:  () => JSON.parse(localStorage.getItem('user') || '{}'),
-        setSession: (token, user) => {
-            localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(user));
-        },
-        clearSession: () => {
+    (function() {
+        function updateMawidyNavbar() {
+            const token = localStorage.getItem('token');
+            const userStr = localStorage.getItem('user');
+            
+            const myAppointments = document.getElementById('mwMyAppointmentsLink');
+            const complaints = document.getElementById('mwComplaintsLink');
+            const profile = document.getElementById('mwProfileLink');
+            const admin = document.getElementById('mwAdminLink');
+            const loginBtn = document.getElementById('mwLoginBtn');
+            const logoutBtn = document.getElementById('mwLogoutBtn');
+            
+            if (token && userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    const isAdmin = user.role === 'Admin';
+                    const isBranchAdmin = user.role === 'BranchAdmin';
+                    
+                    if (myAppointments) myAppointments.style.display = 'block';
+                    if (complaints) complaints.style.display = 'block';
+                    if (profile) profile.style.display = 'block';
+                    if (admin && (isAdmin || isBranchAdmin)) admin.style.display = 'block';
+                    
+                    if (loginBtn) loginBtn.style.display = 'none';
+                    if (logoutBtn) logoutBtn.style.display = 'block';
+                } catch (e) {
+                    console.error("Failed to parse user session", e);
+                }
+            } else {
+                if (myAppointments) myAppointments.style.display = 'none';
+                if (complaints) complaints.style.display = 'none';
+                if (profile) profile.style.display = 'none';
+                if (admin) admin.style.display = 'none';
+                
+                if (loginBtn) loginBtn.style.display = 'block';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+            }
+        }
+        
+        window.goToMawidyLogin = function() {
+            window.location.href = '/index.html?login=true&redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+        };
+        
+        window.doMawidyLogout = function() {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-        },
-        isLoggedIn:    () => !!localStorage.getItem('token'),
-        isAdmin:       () => JSON.parse(localStorage.getItem('user') || '{}').role === 'Admin',
-        isBranchAdmin: () => JSON.parse(localStorage.getItem('user') || '{}').role === 'BranchAdmin',
-    };
-
-    async function _req(endpoint, options = {}) {
-        const token = _Auth.getToken();
-        const headers = {
-            'Content-Type': 'application/json',
-            ...(token && { 'Authorization': `Bearer ${token}` }),
-            ...options.headers
+            document.cookie = "mw3dy-token=; path=/; max-age=0; SameSite=Lax";
+            document.cookie = "mw3dy-user-id=; path=/; max-age=0; SameSite=Lax";
+            window.location.href = '/index.html';
         };
-        const res = await fetch(`${_API}${endpoint}`, { ...options, headers });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.message || 'حدث خطأ، حاول مرة أخرى');
-        return data;
-    }
+        
+        // Expose a simple toast helper if needed for back compatibility
+        window._toast = function(msg, ok = true) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            const ticon = document.getElementById('ticon');
+            const ttitle = document.getElementById('ttitle');
+            const tsub = document.getElementById('tsub');
+            if (ticon) ticon.textContent  = ok ? '✅' : '❌';
+            if (ttitle) ttitle.textContent = msg;
+            if (tsub) tsub.textContent   = '';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3200);
+        };
+        
+        window.closeToast = function() {
+            const t = document.getElementById('toast');
+            if (t) t.classList.remove('show');
+        };
 
-    /* ── Auth Modal Controls ─────────────────────────────────────────────── */
-    function showAuthModal() {
-        document.getElementById('authOverlay').classList.add('show');
-        _loadGovs();
-    }
-    function closeAuthModal() {
-        document.getElementById('authOverlay').classList.remove('show');
-    }
-    function switchAuthTab(tab) {
-        document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
-        document.getElementById('tabRegBtn').classList.toggle('active', tab === 'register');
-        document.getElementById('authLoginForm').style.display = tab === 'login' ? 'block' : 'none';
-        document.getElementById('authRegForm').style.display   = tab === 'register' ? 'block' : 'none';
-    }
-
-    async function _loadGovs() {
-        try {
-            const res = await _req('/branches/governorates');
-            const sel = document.getElementById('arGov');
-            if (sel && res.data) {
-                sel.innerHTML = '<option value="">اختر المحافظة</option>' +
-                    res.data.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
-            }
-        } catch (_) {}
-    }
-
-    async function doLogin(btn) {
-        const email    = document.getElementById('alEmail').value.trim();
-        const password = document.getElementById('alPassword').value;
-        if (!email || !password) { _toast('ادخل البيانات المطلوبة', false); return; }
-
-        btn.disabled = true;
-        const orig = btn.innerHTML;
-        btn.innerHTML = ' جاري الدخول...';
-        try {
-            const res = await _req('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
-            _Auth.setSession(res.data.token, res.data);
-            _toast('تم تسجيل الدخول بنجاح ');
-            closeAuthModal();
-            _refreshHeaderAuth();
-        } catch (err) {
-            _toast(err.message, false);
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = orig;
-        }
-    }
-
-    async function doRegister(btn) {
-        const pass  = document.getElementById('arPass').value;
-        const passC = document.getElementById('arPassC').value;
-        if (pass !== passC) { _toast('كلمة المرور غير متطابقة', false); return; }
-
-        btn.disabled = true;
-        const orig = btn.innerHTML;
-        btn.innerHTML = 'جاري الإنشاء...';
-        try {
-            await _req('/auth/register', {
-                method: 'POST',
-                body: JSON.stringify({
-                    firstName:  document.getElementById('arFirst').value,
-                    lastName:   document.getElementById('arLast').value,
-                    email:      document.getElementById('arEmail').value,
-                    phoneNumber: document.getElementById('arPhone').value,
-                    nationalId: document.getElementById('arNid').value,
-                    dateOfBirth: document.getElementById('arDob').value,
-                    governorateId: parseInt(document.getElementById('arGov').value) || 0,
-                    area:        document.getElementById('arArea').value,
-                    password:    pass,
-                    confirmPassword: passC
-                })
-            });
-            _toast('تم إنشاء الحساب — تحقق من إيميلك ');
-            switchAuthTab('login');
-        } catch (err) {
-            _toast(err.message, false);
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = orig;
-        }
-    }
-
-    async function doForgotPassword() {
-        const email = prompt('ادخل بريدك الإلكتروني:');
-        if (!email) return;
-        try {
-            await _req(`/auth/forgot-password?email=${email}`, { method: 'POST' });
-            _toast('تم إرسال رابط إعادة التعيين على إيميلك ');
-        } catch (err) {
-            _toast(err.message, false);
-        }
-    }
-
-    function doLogout() {
-        _Auth.clearSession();
-        _toast('تم تسجيل الخروج');
-        _refreshHeaderAuth();
-    }
-
-    /* ── Header auth-state badge (called from page scripts) ─────────────── */
-    function _refreshHeaderAuth() {
-        const loginBtn  = document.getElementById('hdrSignInBtn');
-        const logoutBtn = document.getElementById('hdrSignOutBtn');
-        const greeting  = document.getElementById('hdrGreeting');
-        if (!loginBtn) return;
-
-        if (_Auth.isLoggedIn()) {
-            const user = _Auth.getUser();
-            const name = (user.firstName || user.name || 'مرحباً');
-            loginBtn.style.display  = 'none';
-            logoutBtn.style.display = 'inline-flex';
-            if (greeting) { greeting.style.display = 'inline-flex'; greeting.textContent = '👋 ' + name; }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', updateMawidyNavbar);
         } else {
-            loginBtn.style.display  = 'inline-flex';
-            logoutBtn.style.display = 'none';
-            if (greeting) greeting.style.display = 'none';
+            updateMawidyNavbar();
         }
-    }
-
-    /* ── Toast helper ────────────────────────────────────────────────────── */
-    function _toast(msg, ok = true) {
-        const t = document.getElementById('toast');
-        if (!t) return;
-        document.getElementById('ticon').textContent  = ok ? '✅' : '❌';
-        document.getElementById('ttitle').textContent = msg;
-        document.getElementById('tsub').textContent   = '';
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 3200);
-    }
-
-    /* ── Close overlay on backdrop click ─────────────────────────────────── */
-    document.getElementById('authOverlay').addEventListener('click', function(e) {
-        if (e.target === this) closeAuthModal();
-    });
-
-    /* ── Init header on load ──────────────────────────────────────────────── */
-    document.addEventListener('DOMContentLoaded', _refreshHeaderAuth);
+    })();
     </script>
 </body>
 </html>

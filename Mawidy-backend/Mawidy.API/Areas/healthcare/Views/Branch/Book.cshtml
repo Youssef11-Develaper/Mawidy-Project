@@ -1,34 +1,28 @@
 @model AppointmentCreateViewModel
-@{ ViewData["Title"] = "حجز موعد — " + Model.BranchName; }
+@{ ViewData["Title"] = "حجز موعد - " + Model.BranchName; }
 
 <div class="ph" style="padding-bottom:60px">
     <div class="hc"></div><div class="hc"></div>
     <div class="hi">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
-            <a class="back" href="@Url.Action("Index","Branch")">← العودة للفروع</a>
-            <div style="display:flex;align-items:center;gap:8px">
-                <span class="user-greeting-badge" id="hdrGreeting" style="display:none"></span>
-                <button class="signin-header-btn"  id="hdrSignInBtn"  onclick="showAuthModal()">🔐 تسجيل الدخول</button>
-                <button class="signout-header-btn" id="hdrSignOutBtn" onclick="doLogout()" style="display:none">🚪 خروج</button>
-            </div>
+            <a class="back" href="@Url.Action("Index","Branch")">العودة لقائمة الفروع</a>
         </div>
         <div class="hbadge"><div class="hdot"></div> حجز موعد جديد</div>
-        <div class="htitle" style="font-size:32px">📅 @Model.BranchName</div>
-        <div class="hsub">@Model.OperatorName — اختر الخدمة والموعد المناسب</div>
+        <div class="htitle" style="font-size:32px">فرع @Model.BranchName</div>
+        <div class="hsub">@Model.OperatorName - اختر الخدمة والوقت المناسب لحجز موعدك الإلكتروني.</div>
     </div>
 </div>
 
-
 <div class="main" style="transform:translateY(-32px)">
     <div style="max-width:640px;margin:0 auto">
-        <form asp-action="Book" method="post">
+        <form asp-action="Book" asp-controller="Branch" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" asp-for="BranchId" />
             <input type="hidden" asp-for="BranchName" />
             <input type="hidden" asp-for="OperatorName" />
 
             <div class="form-card">
-                <div class="form-card-title">🛠️ الخدمة المطلوبة</div>
+                <div class="form-card-title">اختر الخدمة المطلوبة</div>
                 <div class="svgrid">
                     @foreach (var svc in Model.AvailableServices)
                     {
@@ -46,11 +40,11 @@
             </div>
 
             <div class="form-card">
-                <div class="form-card-title">👤 بياناتك</div>
+                <div class="form-card-title">بيانات العميل</div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>الاسم الكامل</label>
-                        <input asp-for="CustomerName" class="form-input" placeholder="مثال: أحمد محمد علي" />
+                        <label>الاسم بالكامل</label>
+                        <input asp-for="CustomerName" class="form-input" placeholder="مثال: محمد أحمد علي" />
                     </div>
                     <div class="form-group">
                         <label>رقم الهاتف</label>
@@ -60,22 +54,22 @@
             </div>
 
             <div class="form-card">
-                <div class="form-card-title">📆 اختر التاريخ</div>
+                <div class="form-card-title">اختر تاريخ الموعد</div>
                 <div class="week-grid" id="weekGrid"></div>
-                <div class="form-card-title" style="margin-top:16px">⏰ اختار الوقت</div>
+                <div class="form-card-title" style="margin-top:16px">اختر وقت الموعد</div>
                 <div class="slots-row" id="slotsRow">
-                    <div style="color:var(--muted);font-size:12px">اختر تاريخاً أولاً</div>
+                    <div style="color:var(--muted);font-size:12px">الرجاء اختيار تاريخ لعرض المواعيد المتاحة</div>
                 </div>
                 <input type="hidden" asp-for="AppointmentDate"    id="AppointmentDate" />
                 <input type="hidden" asp-for="AppointmentTimeSlot" id="AppointmentTimeSlot" />
             </div>
 
             <div class="form-card">
-                <div class="form-card-title">📝 ملاحظات (اختياري)</div>
-                <textarea asp-for="Notes" class="form-input" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
+                <div class="form-card-title">ملاحظات إضافية (اختياري)</div>
+                <textarea asp-for="Notes" class="form-input" rows="3" placeholder="أدخل أي ملاحظات إضافية هنا..."></textarea>
             </div>
 
-            <button type="submit" class="bkfull" id="submitBtn" disabled>📅 تأكيد الحجز</button>
+            <button type="submit" class="bkfull" id="submitBtn" disabled>تأكيد حجز الموعد</button>
         </form>
     </div>
 </div>
@@ -87,7 +81,7 @@ const SLOTS_URL = "@Url.Action("Slots","Branch")";
 let selDate = null, selSlot = null;
 
 function buildWeekGrid() {
-    const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
     const grid = document.getElementById('weekGrid');
     const today = new Date();
     let html = '';
@@ -118,7 +112,7 @@ async function selectDay(el, ds) {
     const row   = document.getElementById('slotsRow');
     row.innerHTML = slots.length
         ? slots.map(s => `<div class="slot-btn" onclick="selectSlot(this,'${s}')">${s}</div>`).join('')
-        : '<div style="color:var(--red);font-size:12px">لا توجد مواعيد متاحة</div>';
+        : '<div style="color:var(--red);font-size:12px">لا توجد مواعيد متاحة في هذا اليوم</div>';
     checkSubmit();
 }
 

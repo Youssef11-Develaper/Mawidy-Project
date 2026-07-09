@@ -641,7 +641,7 @@
             <ul class="dropdown-menu">
                 <li><a href="civil-registry.html" class="dropdown-item"><i class="bi bi-building"></i> السجل المدني</a></li>
                 <li><a href="mawidy-courts.html" class="dropdown-item"><i class="bi bi-bank"></i> المحاكم والنيابات</a></li>
-                <li><a href="/Branch" class="dropdown-item"><i class="bi bi-phone"></i> شركات الاتصالات</a></li>
+                <li><a href="/healthcare/Branch" class="dropdown-item"><i class="bi bi-phone"></i> شركات الاتصالات</a></li>
                 <li><a href="/healthcare/" class="dropdown-item"><i class="bi bi-heart-pulse"></i> المستشفيات والعيادات</a></li>
                 <li><a href="/banks/" class="dropdown-item"><i class="bi bi-cash-coin"></i> البنوك والخدمات المالية</a></li>
             </ul>
@@ -710,7 +710,7 @@
         </a>
 
         <!-- Telecom -->
-        <a href="/Branch" id="telecom-sector" class="sector-card-unified sc-telecom">
+        <a href="/healthcare/Branch" id="telecom-sector" class="sector-card-unified sc-telecom">
             <div class="sector-icon-wrap">
                 <i class="bi bi-phone"></i>
             </div>
@@ -956,7 +956,14 @@
     async function init() {
         updateNavbar();
         loadStats();
+
+        // Check for login query parameter to trigger auth modal
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('login') === 'true') {
+            showAuthModal();
+        }
     }
+
 
     function updateNavbar() {
         const isLoggedIn = Auth.isLoggedIn();
@@ -1026,7 +1033,12 @@
             closeAuthModal();
             updateNavbar();
 
-            if (res.data.role === 'Admin' || res.data.role === 'BranchAdmin') {
+            const urlParams = new URLSearchParams(window.location.search);
+            const redirectUrl = urlParams.get('redirect');
+            if (redirectUrl) {
+                // If it starts with a token, or clean path, let's sync cookie first (already synced by Auth.setSession)
+                window.location.href = redirectUrl;
+            } else if (res.data.role === 'Admin' || res.data.role === 'BranchAdmin') {
                 window.location.href = 'admin-v2/index.html';
             }
         } catch (err) {

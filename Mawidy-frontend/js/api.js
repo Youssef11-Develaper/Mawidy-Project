@@ -6,10 +6,19 @@ const Auth = {
     setSession: (token, user) => {
         localStorage.setItem('token', token);
         localStorage.setItem('user', JSON.stringify(user));
+        // Set cookies for C# server-side authentication
+        const maxAge = 7 * 24 * 60 * 60; // 7 days
+        document.cookie = `mw3dy-token=${token}; path=/; max-age=${maxAge}; SameSite=Lax`;
+        const userId = user.id || user.userId;
+        if (userId) {
+            document.cookie = `mw3dy-user-id=${userId}; path=/; max-age=${maxAge}; SameSite=Lax`;
+        }
     },
     clearSession: () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
+        document.cookie = "mw3dy-token=; path=/; max-age=0; SameSite=Lax";
+        document.cookie = "mw3dy-user-id=; path=/; max-age=0; SameSite=Lax";
     },
     isLoggedIn: () => !!localStorage.getItem('token'),
     isAdmin: () => JSON.parse(localStorage.getItem('user') || '{}').role === 'Admin',

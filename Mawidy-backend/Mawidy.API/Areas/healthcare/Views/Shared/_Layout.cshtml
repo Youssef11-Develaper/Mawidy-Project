@@ -251,6 +251,116 @@
         }
     </style>
 
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+        .mw-navbar {
+            background: rgba(15, 23, 42, 0.9) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 0 2rem !important;
+            height: 64px !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 99999 !important;
+            direction: rtl !important;
+            font-family: 'Cairo', sans-serif !important;
+            box-sizing: border-box !important;
+        }
+        .mw-navbar-brand {
+            color: white !important;
+            font-weight: 900 !important;
+            font-size: 1.4rem !important;
+            text-decoration: none !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+        }
+        .mw-navbar-brand:hover { color: white !important; text-decoration: none !important; }
+        .mw-navbar-nav {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .mw-nav-item { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+        .mw-nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            text-decoration: none !important;
+            padding: 6px 14px !important;
+            border-radius: 8px !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            transition: all 0.2s !important;
+            cursor: pointer !important;
+            background: transparent !important;
+            border: none !important;
+            display: inline-block !important;
+        }
+        .mw-nav-link:hover { color: white !important; background: rgba(255,255,255,0.1) !important; text-decoration: none !important; }
+        .mw-nav-item-dropdown { position: relative !important; }
+        .mw-dropdown-toggle { cursor: pointer !important; display: flex !important; align-items: center !important; gap: 6px !important; }
+        .mw-dropdown-toggle::after {
+            content: '\f282' !important;
+            font-family: 'bootstrap-icons' !important;
+            font-size: 0.8rem !important;
+            margin-right: 6px !important;
+            border: none !important;
+            vertical-align: middle !important;
+        }
+        .mw-dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+            min-width: 230px !important;
+            padding: 8px 0 !important;
+            margin-top: 8px !important;
+            list-style: none !important;
+            display: none !important;
+            z-index: 100000 !important;
+            text-align: right !important;
+        }
+        .mw-nav-item-dropdown:hover .mw-dropdown-menu { display: block !important; }
+        .mw-dropdown-item {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 10px 18px !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            text-decoration: none !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            transition: all 0.2s ease !important;
+            border-radius: 6px !important;
+            margin: 2px 8px !important;
+            background: transparent !important;
+            text-align: right !important;
+        }
+        .mw-dropdown-item:hover { color: white !important; background: rgba(99, 102, 241, 0.25) !important; padding-right: 22px !important; text-decoration: none !important; }
+        .mw-dropdown-item i { font-size: 1.1rem !important; color: #6366F1 !important; }
+        .mw-btn-outline {
+            color: white !important;
+            border: 1px solid rgba(255,255,255,0.25) !important;
+            background: transparent !important;
+            padding: 6px 14px !important;
+            border-radius: 8px !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.2s !important;
+        }
+        .mw-btn-outline:hover { background: rgba(255,255,255,0.1) !important; border-color: white !important; }
+    </style>
+
     <script>
         (function() {
             var saved = localStorage.getItem('maw3dy-theme');
@@ -261,35 +371,31 @@
 
 <body>
 
-    <!-- ═══ Mawidy Portal Top Bar ═══ -->
-    <div style="background:linear-gradient(135deg,#1e293b 0%,#334155 100%);padding:8px 24px;display:flex;align-items:center;justify-content:space-between;font-family:'Segoe UI',Tahoma,sans-serif;direction:rtl;">
-        <a href="/" style="color:#f1f5f9;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;">
-            <span style="background:linear-gradient(135deg,#6366f1,#3b82f6);width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">📋</span>
-            مـوعـدي
+    <!-- Unified Navbar -->
+    <nav class="mw-navbar">
+        <a href="/index.html" class="mw-navbar-brand">
+            <i class="bi bi-calendar2-check-fill" style="color: #6366F1;"></i>
+            مَوعِدي
         </a>
-        <div style="display:flex;gap:16px;align-items:center;">
-            <a href="/" style="color:#94a3b8;text-decoration:none;font-size:13px;">الرئيسية</a>
-            <a href="/banks/" style="color:#94a3b8;text-decoration:none;font-size:13px;">البنوك</a>
-            <a href="/healthcare/" style="color:#60a5fa;text-decoration:none;font-size:13px;font-weight:600;">المستشفيات</a>
-            <a href="/registryv2/" style="color:#94a3b8;text-decoration:none;font-size:13px;">السجل المدني V2</a>
-            <a href="/Branch" style="color:#94a3b8;text-decoration:none;font-size:13px;">الاتصالات</a>
-        </div>
-    </div>
-
-    <nav class="main-navbar">
-        <a href="/healthcare/Maw3dyCare/Landing" class="nav-brand">
-            <div class="nav-brand-icon">M</div>
-            <span class="nav-brand-text">Maw3dyCare</span>
-        </a>
-        <div style="display:flex;align-items:center;gap:10px">
-            <button onclick="showMawidyAuthModal()" id="mwNavSignIn"
-                style="padding:8px 18px;border-radius:9px;border:none;background:linear-gradient(135deg,#7B1FA2,#1565C0);color:white;font-family:'Segoe UI',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
-                🔐 تسجيل الدخول
-            </button>
-            <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
-                <i class="fas fa-moon" id="themeIcon"></i>
-            </button>
-        </div>
+        <ul class="mw-navbar-nav" id="mwNavLinks">
+            <li class="mw-nav-item"><a href="/index.html" class="mw-nav-link" style="color: white;">الرئيسية</a></li>
+            <li class="mw-nav-item mw-nav-item-dropdown">
+                <a class="mw-nav-link mw-dropdown-toggle" style="color: white;">الخدمات الحكومية</a>
+                <ul class="mw-dropdown-menu">
+                    <li><a href="/civil-registry.html" class="mw-dropdown-item"><i class="bi bi-building"></i> السجل المدني</a></li>
+                    <li><a href="/mawidy-courts.html" class="mw-dropdown-item"><i class="bi bi-bank"></i> المحاكم والقضايا</a></li>
+                    <li><a href="/healthcare/Branch" class="mw-dropdown-item"><i class="bi bi-phone"></i> شركات الاتصالات</a></li>
+                    <li><a href="/healthcare/" class="mw-dropdown-item"><i class="bi bi-heart-pulse"></i> المستشفيات والعيادات</a></li>
+                    <li><a href="/banks/" class="mw-dropdown-item"><i class="bi bi-cash-coin"></i> البنوك والخدمات المالية</a></li>
+                </ul>
+            </li>
+            <li class="mw-nav-item"><a href="/my-appointments.html" class="mw-nav-link" id="mwMyAppointmentsLink" style="display:none">مواعيدي</a></li>
+            <li class="mw-nav-item"><a href="/complaints.html" class="mw-nav-link" id="mwComplaintsLink" style="display:none">الشكاوي</a></li>
+            <li class="mw-nav-item"><a href="/profile.html" class="mw-nav-link" id="mwProfileLink" style="display:none">بروفايل</a></li>
+            <li class="mw-nav-item" id="mwAdminLink" style="display:none"><a href="/admin-v2/index.html" class="mw-nav-link" style="color: #6366F1; font-weight: 700;">لوحة الأدمن</a></li>
+            <li class="mw-nav-item" id="mwLoginBtn"><button class="mw-btn-outline" onclick="goToMawidyLogin()">تسجيل الدخول</button></li>
+            <li class="mw-nav-item" id="mwLogoutBtn" style="display:none"><button class="mw-btn-outline" onclick="doMawidyLogout()">خروج</button></li>
+        </ul>
     </nav>
 
     <main>
@@ -322,99 +428,62 @@
 
     @await RenderSectionAsync("Scripts", required: false)
 
-    <!-- ══ SHARED MAWIDY AUTH MODAL ══════════════════════════════════════ -->
-    <div id="mawidyAuthOverlay" style="display:none;position:fixed;inset:0;background:rgba(11,31,58,.72);backdrop-filter:blur(6px);z-index:99000;align-items:center;justify-content:center;direction:rtl">
-        <div style="background:white;border-radius:20px;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:mawidyPop .35s cubic-bezier(.34,1.56,.64,1)">
-            <div style="background:linear-gradient(135deg,#0B1F3A 0%,#3b1078 60%,#7B1FA2 100%);padding:24px;border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:space-between">
-                <div style="font-family:'Cairo',sans-serif;font-size:18px;font-weight:800;color:white">🔐 منصة موعدي — تسجيل الدخول</div>
-                <button onclick="closeMawidyAuthModal()" style="width:32px;height:32px;border-radius:8px;border:none;background:rgba(255,255,255,.15);color:white;font-size:16px;cursor:pointer">✕</button>
-            </div>
-            <div style="padding:24px">
-                <div style="display:flex;border-radius:10px;overflow:hidden;border:2px solid #E2E8F0;margin-bottom:22px">
-                    <button id="mwTabLogin" onclick="switchMwTab('login')" style="flex:1;padding:11px;font-weight:700;cursor:pointer;background:#7B1FA2;color:white;border:none;font-family:'Tajawal',sans-serif;font-size:14px">تسجيل الدخول</button>
-                    <button id="mwTabReg" onclick="switchMwTab('register')" style="flex:1;padding:11px;font-weight:700;cursor:pointer;background:white;color:#6B7A99;border:none;font-family:'Tajawal',sans-serif;font-size:14px">إنشاء حساب</button>
-                </div>
-                <div id="mwLoginForm">
-                    <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">البريد الإلكتروني</label><input type="email" id="mwEmail" placeholder="example@email.com" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">كلمة المرور</label><input type="password" id="mwPass" placeholder="كلمة المرور" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    <button onclick="doMwLogin(this)" style="width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;background:linear-gradient(135deg,#7B1FA2,#1565C0);color:white;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700">🔑 تسجيل الدخول</button>
-                </div>
-                <div id="mwRegForm" style="display:none">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-                        <div><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">الاسم الأول</label><input type="text" id="mwFirst" placeholder="الاسم الأول" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                        <div><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">اسم العائلة</label><input type="text" id="mwLast" placeholder="اسم العائلة" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    </div>
-                    <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">البريد الإلكتروني</label><input type="email" id="mwRegEmail" placeholder="example@email.com" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">رقم الهاتف</label><input type="tel" id="mwPhone" placeholder="01xxxxxxxxx" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">الرقم القومي</label><input type="text" id="mwNid" placeholder="14 رقم" maxlength="14" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    <div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">تاريخ الميلاد</label><input type="date" id="mwDob" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none" /></div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-                        <div><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">كلمة المرور</label><input type="password" id="mwRegPass" placeholder="8 أحرف" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                        <div><label style="display:block;font-size:12px;font-weight:700;color:#0B1F3A;margin-bottom:5px">تأكيد</label><input type="password" id="mwRegPassC" placeholder="أعد الكتابة" style="width:100%;padding:11px 14px;border-radius:10px;border:2px solid #E2E8F0;font-family:'Tajawal',sans-serif;font-size:14px;outline:none;direction:rtl" /></div>
-                    </div>
-                    <button onclick="doMwRegister(this)" style="width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;background:linear-gradient(135deg,#7B1FA2,#1565C0);color:white;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700">👤 إنشاء الحساب</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <style>@@keyframes mawidyPop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}</style>
     <script>
-    const _MW_API='http://localhost:5154/api';
-    function showMawidyAuthModal(){
-        var tok=localStorage.getItem('token');
-        if(tok){alert('أنت مسجل دخول بالفعل ✅');return;}
-        document.getElementById('mawidyAuthOverlay').style.display='flex';
-    }
-    function closeMawidyAuthModal(){document.getElementById('mawidyAuthOverlay').style.display='none';}
-    function switchMwTab(t){
-        document.getElementById('mwTabLogin').style.background=t==='login'?'#7B1FA2':'white';
-        document.getElementById('mwTabLogin').style.color=t==='login'?'white':'#6B7A99';
-        document.getElementById('mwTabReg').style.background=t==='register'?'#7B1FA2':'white';
-        document.getElementById('mwTabReg').style.color=t==='register'?'white':'#6B7A99';
-        document.getElementById('mwLoginForm').style.display=t==='login'?'block':'none';
-        document.getElementById('mwRegForm').style.display=t==='register'?'block':'none';
-    }
-    async function doMwLogin(btn){
-        const email=document.getElementById('mwEmail').value.trim();
-        const password=document.getElementById('mwPass').value;
-        if(!email||!password){alert('ادخل البيانات المطلوبة');return;}
-        const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='⏳ جاري الدخول...';
-        try{
-            const res=await fetch(`${_MW_API}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
-            const data=await res.json();
-            if(!res.ok)throw new Error(data.message||'خطأ في تسجيل الدخول');
-            localStorage.setItem('token',data.data.token);
-            localStorage.setItem('user',JSON.stringify(data.data));
-            closeMawidyAuthModal();
-            var btn2=document.getElementById('mwNavSignIn');
-            if(btn2){var u=JSON.parse(localStorage.getItem('user')||'{}');btn2.innerHTML='👋 '+(u.firstName||'مرحباً');btn2.onclick=function(){if(confirm('تسجيل الخروج؟')){localStorage.removeItem("token");localStorage.removeItem("user");location.reload();}};}
-        }catch(err){alert(err.message);}
-        finally{btn.disabled=false;btn.innerHTML=orig;}
-    }
-    async function doMwRegister(btn){
-        const pass=document.getElementById('mwRegPass').value;
-        const passC=document.getElementById('mwRegPassC').value;
-        if(pass!==passC){alert('كلمة المرور غير متطابقة');return;}
-        const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='⏳ جاري الإنشاء...';
-        try{
-            const res=await fetch(`${_MW_API}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:document.getElementById('mwFirst').value,lastName:document.getElementById('mwLast').value,email:document.getElementById('mwRegEmail').value,phoneNumber:document.getElementById('mwPhone').value,nationalId:document.getElementById('mwNid').value,dateOfBirth:document.getElementById('mwDob').value,password:pass,confirmPassword:passC})});
-            const data=await res.json();
-            if(!res.ok)throw new Error(data.message||'خطأ في إنشاء الحساب');
-            alert('تم إنشاء الحساب ✅ — تحقق من إيميلك');
-            switchMwTab('login');
-        }catch(err){alert(err.message);}
-        finally{btn.disabled=false;btn.innerHTML=orig;}
-    }
-    document.getElementById('mawidyAuthOverlay').addEventListener('click',function(e){if(e.target===this)closeMawidyAuthModal();});
-    // Update nav button if already logged in
-    (function(){
-        var tok=localStorage.getItem('token');
-        var btn=document.getElementById('mwNavSignIn');
-        if(tok&&btn){
-            var u=JSON.parse(localStorage.getItem('user')||'{}');
-            btn.innerHTML='👋 '+(u.firstName||'مرحباً');
-            btn.style.background='linear-gradient(135deg,#1565C0,#00897B)';
-            btn.onclick=function(){if(confirm('تسجيل الخروج؟')){localStorage.removeItem('token');localStorage.removeItem('user');location.reload();}};
+    (function() {
+        function updateMawidyNavbar() {
+            const token = localStorage.getItem('token');
+            const userStr = localStorage.getItem('user');
+            
+            const myAppointments = document.getElementById('mwMyAppointmentsLink');
+            const complaints = document.getElementById('mwComplaintsLink');
+            const profile = document.getElementById('mwProfileLink');
+            const admin = document.getElementById('mwAdminLink');
+            const loginBtn = document.getElementById('mwLoginBtn');
+            const logoutBtn = document.getElementById('mwLogoutBtn');
+            
+            if (token && userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    const isAdmin = user.role === 'Admin';
+                    const isBranchAdmin = user.role === 'BranchAdmin';
+                    
+                    if (myAppointments) myAppointments.style.display = 'block';
+                    if (complaints) complaints.style.display = 'block';
+                    if (profile) profile.style.display = 'block';
+                    if (admin && (isAdmin || isBranchAdmin)) admin.style.display = 'block';
+                    
+                    if (loginBtn) loginBtn.style.display = 'none';
+                    if (logoutBtn) logoutBtn.style.display = 'block';
+                } catch (e) {
+                    console.error('Failed to parse user session', e);
+                }
+            } else {
+                if (myAppointments) myAppointments.style.display = 'none';
+                if (complaints) complaints.style.display = 'none';
+                if (profile) profile.style.display = 'none';
+                if (admin) admin.style.display = 'none';
+                
+                if (loginBtn) loginBtn.style.display = 'block';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+            }
+        }
+        
+        window.goToMawidyLogin = function() {
+            window.location.href = '/index.html?login=true&redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+        };
+        
+        window.doMawidyLogout = function() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            document.cookie = 'mw3dy-token=; path=/; max-age=0; SameSite=Lax';
+            document.cookie = 'mw3dy-user-id=; path=/; max-age=0; SameSite=Lax';
+            window.location.href = '/index.html';
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', updateMawidyNavbar);
+        } else {
+            updateMawidyNavbar();
         }
     })();
     </script>

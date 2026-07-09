@@ -17,6 +17,7 @@ public class BranchService : IBranchService
             .Include(b => b.Operator).ThenInclude(o => o.Services)
             .Include(b => b.Governorate)
             .Include(b => b.District)
+            .Where(b => b.Operator.Key == "vodafone" || b.Operator.Key == "orange" || b.Operator.Key == "etisalat" || b.Operator.Key == "we")
             .AsQueryable();
 
         if (!string.IsNullOrEmpty(filter.OperatorKey) && filter.OperatorKey != "all")
@@ -57,7 +58,7 @@ public class BranchService : IBranchService
             query = query.Where(b => b.Operator.Services.Any(s => s.ServiceKey == sk));
         }
 
-        var total    = await _db.Branches.CountAsync();
+        var total    = await _db.Branches.CountAsync(b => b.Operator.Key == "vodafone" || b.Operator.Key == "orange" || b.Operator.Key == "etisalat" || b.Operator.Key == "we");
         var branches = await query.OrderBy(b => b.GovernorateId).ThenBy(b => b.DistanceKm).ToListAsync();
 
         return new BranchIndexViewModel
@@ -116,16 +117,18 @@ public class BranchService : IBranchService
     }
 
     public async Task<List<OperatorViewModel>> GetOperatorsAsync() =>
-        await _db.Operators.Select(o => new OperatorViewModel
-        {
-            Id = o.Id, Key = o.Key, NameAr = o.NameAr,
-            Color = o.Color, BgColor = o.BgColor, Emoji = o.Emoji, Hotline = o.Hotline
-        }).ToListAsync();
+        await _db.Operators
+            .Where(o => o.Key == "vodafone" || o.Key == "orange" || o.Key == "etisalat" || o.Key == "we")
+            .Select(o => new OperatorViewModel
+            {
+                Id = o.Id, Key = o.Key, NameAr = o.NameAr,
+                Color = o.Color, BgColor = o.BgColor, Emoji = o.Emoji, Hotline = o.Hotline
+            }).ToListAsync();
 
     public async Task<List<GovViewModel>> GetGovernoratesAsync()
     {
         var govs = await _db.Governorates
-            .Include(g => g.Districts).ThenInclude(d => d.Branches)
+            .Include(g => g.Districts).ThenInclude(d => d.Branches).ThenInclude(b => b.Operator)
             .OrderBy(g => g.SortOrder)
             .ToListAsync();
 
@@ -135,10 +138,10 @@ public class BranchService : IBranchService
             NameAr  = g.NameAr,
             Region  = g.Region,
             Emoji   = g.Emoji,
-            BranchCount = g.Districts.SelectMany(d => d.Branches).Count(),
+            BranchCount = g.Districts.SelectMany(d => d.Branches).Count(b => b.Operator.Key == "vodafone" || b.Operator.Key == "orange" || b.Operator.Key == "etisalat" || b.Operator.Key == "we"),
             Districts   = g.Districts.Select(d => new DistrictViewModel
             {
-                Id = d.Id, NameAr = d.NameAr, Type = d.Type, BranchCount = d.Branches.Count
+                Id = d.Id, NameAr = d.NameAr, Type = d.Type, BranchCount = d.Branches.Count(b => b.Operator.Key == "vodafone" || b.Operator.Key == "orange" || b.Operator.Key == "etisalat" || b.Operator.Key == "we")
             }).OrderBy(d => d.NameAr).ToList()
         }).ToList();
     }
@@ -149,7 +152,7 @@ public class BranchService : IBranchService
             .OrderBy(d => d.NameAr)
             .Select(d => new DistrictViewModel
             {
-                Id = d.Id, NameAr = d.NameAr, Type = d.Type, BranchCount = d.Branches.Count()
+                Id = d.Id, NameAr = d.NameAr, Type = d.Type, BranchCount = d.Branches.Count(b => b.Operator.Key == "vodafone" || b.Operator.Key == "orange" || b.Operator.Key == "etisalat" || b.Operator.Key == "we")
             }).ToListAsync();
 
     public async Task<List<ServiceDocumentViewModel>> GetServiceDocumentsAsync(string serviceKey) =>

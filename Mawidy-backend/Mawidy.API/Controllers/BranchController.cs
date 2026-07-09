@@ -5,6 +5,7 @@ using Mawidy.Application.DTOs;
 
 namespace Mawidy.Controllers;
 
+[Area("healthcare")]
 public class BranchController : Controller
 {
     private readonly IBranchService      _branchSvc;
